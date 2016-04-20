@@ -1,4 +1,4 @@
-Wiki de documentation du projet PiGrows.
+Documentation du projet PiGrows.
 
 * [[PiGrows Server]]
 * [[PiGrows Master]]

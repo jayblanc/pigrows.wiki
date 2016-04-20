@@ -6,10 +6,14 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
 
 * Télécharger l'image raspian lite depuis internet : 
   * [Raspbian Lite](https://www.raspberrypi.org/downloads/raspbian/)
+
 * Décompresser l'image sur une carte mémoire micro SD : 
   * Voir la [Procédure d'Installation officielle](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)
+
 * Placer la carte dans le Raspberry Pi et l'alimenter
+
 * Se logger sur le pi (pi/raspberry) 
+
 * Lancer l'outil de configuration du raspberry pi : 
 
     `sudo raspi-config`
@@ -21,17 +25,30 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
 * Redémarrer le Pi: 
 
     `sudo reboot`
+
 * Se relogger sur le pi (pi/raspberry) 
-* Tester une prise de vue : `raspistill -vf -hf -o /home/pi/test.jpg`
-* Génerer une clé ssh et NE PAS METTRE DE MOT DE PASSE : `ssh-keygen`
-* Définir la timezone : `sudo nano /etc/timezone`
-  * Europe/Paris
-* Configurer l'interface réseaux filaire eth0 en mode static : `sudo nano /etc/network/interfaces`
+
+* Tester une prise de vue : 
+
+    `raspistill -vf -hf -o /home/pi/test.jpg`
+
+* Génerer une clé ssh et NE PAS METTRE DE MOT DE PASSE : 
+
+    `ssh-keygen`
+
+* Définir la timezone : 
+
+    `sudo nano /etc/timezone`
+    * Europe/Paris
+
+* Configurer l'interface réseaux filaire eth0 en mode static : 
+
+    `sudo nano /etc/network/interfaces`
 
     iface eth0 inet static
-address 192.168.0.100
-netmask 255.255.255.0
-
+    address 192.168.0.100
+    netmask 255.255.255.0
+ 
 
 
 **Configuration**

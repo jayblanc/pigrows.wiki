@@ -16,19 +16,17 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
     * Activer la caméra
     * Dans les options avancées, activer SSH
     * Dans les options avancées, définir le hostname à master
-
-* Redémarrer : 
- 
-    sudo reboot
-
+* Redémarrer le Pi: `sudo reboot`
+* Se relogger sur le pi (pi/raspberry) 
 * Tester une prise de vue : `raspistill -vf -hf -o /home/pi/test.jpg`
 * Génerer une clé ssh et NE PAS METTRE DE MOT DE PASSE : `ssh-keygen`
 * Définir la timezone : `sudo nano /etc/timezone`
   * Europe/Paris
 * Configurer l'interface réseaux filaire eth0 en mode static : `sudo nano /etc/network/interfaces`
+
     iface eth0 inet static
-    address 192.168.0.100
-    netmask 255.255.255.0
+address 192.168.0.100
+netmask 255.255.255.0
 
 
 

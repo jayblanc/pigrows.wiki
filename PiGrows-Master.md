@@ -8,14 +8,21 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
   * [Raspbian Lite](https://www.raspberrypi.org/downloads/raspbian/)
 * Décompresser l'image sur une carte mémoire micro SD : 
   * Voir la [Procédure d'Installation officielle](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)
-* Placer la carte dans le Raspberry Pi et démarrer (alimenter)
+* Placer la carte dans le Raspberry Pi et l'alimenter
 * Se logger sur le pi (pi/raspberry)
-* Lancer l'outil de configuration du raspberry pi : `sudo raspi-config`
+* Lancer l'outil de configuration du raspberry pi : 
+
+    sudo raspi-config
+
   * Etendre le file system à toute la capacité de la carte
   * Activer la caméra
   * Dans les options avancées, activer SSH
   * Dans les options avancées, définir le hostname à master
-* Redémarrer : `sudo reboot`
+
+* Redémarrer : 
+ 
+    sudo reboot
+
 * Tester une prise de vue : `raspistill -vf -hf -o /home/pi/test.jpg`
 * Génerer une clé ssh et NE PAS METTRE DE MOT DE PASSE : `ssh-keygen`
 * Définir la timezone : `sudo nano /etc/timezone`

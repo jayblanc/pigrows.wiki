@@ -1,5 +1,28 @@
 ### PiGrows Master
 
+**Usage**
+
+Le Maître doit faire plusieurs choses : 
+* Se connecter à internet via le modem 3G 
+* Récupérer la dernière configuration des caméra depuis le serveur
+* Se connecter à l'esclave pour récupérer une prise de vue puis l'éteindre
+* Récupérer une prise de vue via sa propre caméra
+* Uploader les prises de vue via la connexion 3G
+* Eteindre le Pi
+
+* Si le maître n'arrive pas à faire la connexion internet, il effectue une prise de vue avec les valeurs par défaut et fonctionne en mode 'offline' ; c'est à dire sans upload jusqu'à une nouvelle connexion. Dans ce cas, les prises de vues sont conservées sur la carte SD du maître.
+* Le fichier de log et les prises de vues du maître sont dans /home/pi/pigrows par defaut
+
+**Configuration**
+
+La configuration peut se faire en accédant à la carte SD depuis un ordinateur linux ou sachant monter les partitions EXT4. 
+
+Plusieurs fichiers de configurations sont utilisés sur le maître : 
+* `/etc/wvdial.conf` contient les paramètres de connexion 3G
+* `/home/pi/pigrows.sh` contient la routine du cycle de vie du maître, en tête de fichier, les différents paramètres peuvent être modifiés (adresse du serveur, identifiant du dispositif, etc...)
+
+
+
 **Installation**
 
 Cette procédure permet de créer une nouvelle installation à partir d'une carte vierge. Si la carte est déjà installée, il n'est pas nécessaire de refaire l'installation, passer directement à la configuration. 
@@ -82,8 +105,3 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
 * S'assurer que le script pigrows.sh est bien executable : 
 
     `chmod 755 pigrows.sh`
-
-
-**Configuration**
-
-**Usage**

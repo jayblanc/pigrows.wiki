@@ -45,10 +45,43 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
 
     `sudo nano /etc/network/interfaces`
 
-    iface eth0 inet static
-    address 192.168.0.100
-    netmask 255.255.255.0
- 
+    * iface eth0 inet static
+    * address 192.168.0.100
+    * netmask 255.255.255.0
+
+* Installer les paquets nécessaire à la connexion 3G : 
+
+    `sudo apt-get install ppp usb-modeswitch usb-modeswitch-data wvdial`
+
+* Rédémarrer le Pi et se relogger
+
+* Lancer le script de configuration automatique du modem : 
+
+    `sudo wvdialconf`
+
+* Eteindre le Pi : 
+
+    `sudo halt`
+
+* Monter la carte SD dans un ordinateur hôte
+
+* Récupérer (copier) la clé publique SSH (/home/pi/.ssh/) dans un fichier local id_rsa.pub (master.pub)
+
+* Installer le script pigrows.sh dans /home/pi/pigrows.sh
+
+* Adapter la configuration du script pigrows pour refléter l'installation locale
+
+* Démonter la carte SD, la résintaller dans le Pi, démarrer et se relogger
+
+* Automatiser le lancement du script pigrows au démarrage dans la crontab : 
+
+    `sudo crontab -e`
+
+    * @boot /home/pi/pigrows.sh
+
+* S'assurer que le script pigrows.sh est bien executable : 
+
+    `chmod 755 pigrows.sh`
 
 
 **Configuration**

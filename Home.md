@@ -1,5 +1,5 @@
 Wiki de documentation du projet PiGrows.
 
-[[PiGrows Server]]
-[[PiGrows Master]]
-[[PiGrows Slave]]
+* [[PiGrows Server]]
+* [[PiGrows Master]]
+* [[PiGrows Slave]]

@@ -2,7 +2,7 @@
 
 **Installation**
 
-Si la carte est déjà installée, il n'est pas nécessaire de refaire l'installation, passer directement à la configuration. Cette procédure permet de créer une nouvelle installation à partir d'une carte vierge.
+Cette procédure permet de créer une nouvelle installation à partir d'une carte vierge. Si la carte est déjà installée, il n'est pas nécessaire de refaire l'installation, passer directement à la configuration. 
 
 * Télécharger l'image raspian lite depuis internet : 
   * [Raspbian Lite](https://www.raspberrypi.org/downloads/raspbian/)
@@ -16,6 +16,15 @@ Si la carte est déjà installée, il n'est pas nécessaire de refaire l'install
   * Dans les options avancées, activer SSH
   * Dans les options avancées, définir le hostname à master
 * Redémarrer : `sudo reboot`
+* Tester une prise de vue : `raspistill -vf -hf -o /home/pi/test.jpg`
+* Génerer une clé ssh et NE PAS METTRE DE MOT DE PASSE : `ssh-keygen`
+* Définir la timezone : `sudo nano /etc/timezone`
+  * Europe/Paris
+* Configurer l'interface réseaux filaire eth0 en mode static : `sudo nano /etc/network/interfaces`
+    iface eth0 inet static
+    address 192.168.0.100
+    netmask 255.255.255.0
+
 
 
 **Configuration**

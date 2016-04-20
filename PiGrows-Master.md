@@ -9,7 +9,7 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
 * Décompresser l'image sur une carte mémoire micro SD : 
   * Voir la [Procédure d'Installation officielle](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)
 * Placer la carte dans le Raspberry Pi et l'alimenter
-* Se logger sur le pi (pi/raspberry)
+* Se logger sur le pi (pi/raspberry) 
 * Lancer l'outil de configuration du raspberry pi : 
     `sudo raspi-config`
     * Etendre le file system à toute la capacité de la carte

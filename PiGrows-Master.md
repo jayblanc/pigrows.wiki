@@ -11,13 +11,11 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
 * Placer la carte dans le Raspberry Pi et l'alimenter
 * Se logger sur le pi (pi/raspberry)
 * Lancer l'outil de configuration du raspberry pi : 
-
     `sudo raspi-config`
-
-  * Etendre le file system à toute la capacité de la carte
-  * Activer la caméra
-  * Dans les options avancées, activer SSH
-  * Dans les options avancées, définir le hostname à master
+    * Etendre le file system à toute la capacité de la carte
+    * Activer la caméra
+    * Dans les options avancées, activer SSH
+    * Dans les options avancées, définir le hostname à master
 
 * Redémarrer : 
  

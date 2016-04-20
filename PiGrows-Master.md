@@ -1,6 +1,6 @@
 ### PiGrows Master
 
-** Installation **
+**Installation**
 
 Si la carte est déjà installée, il n'est pas nécessaire de refaire l'installation, passer directement à la configuration. Cette procédure permet de créer une nouvelle installation à partir d'une carte vierge.
 
@@ -18,6 +18,6 @@ Si la carte est déjà installée, il n'est pas nécessaire de refaire l'install
 * Redémarrer : `sudo reboot`
 
 
-** Configuration **
+**Configuration**
 
-** Usage **
+**Usage**

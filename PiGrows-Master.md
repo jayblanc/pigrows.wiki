@@ -12,7 +12,7 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
 * Se logger sur le pi (pi/raspberry)
 * Lancer l'outil de configuration du raspberry pi : 
 
-    sudo raspi-config
+    `sudo raspi-config`
 
   * Etendre le file system à toute la capacité de la carte
   * Activer la caméra

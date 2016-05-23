@@ -99,7 +99,7 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
 
     `sudo crontab -e`
 
-    * @boot /home/pi/pigrows.sh
+    * @reboot /home/pi/pigrows.sh
 
 * S'assurer que le script pigrows.sh est bien executable : 
 

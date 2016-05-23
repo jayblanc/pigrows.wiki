@@ -47,10 +47,9 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
 
 * Configurer l'interface réseaux filaire eth0 en mode static : 
 
-    `sudo nano /etc/network/interfaces`
+    `sudo nano /etc/dhcpcd.conf`
 
-    * iface eth0 inet static
-    * address 192.168.0.101
-    * netmask 255.255.255.0
+    * interface eth0
+    * static ip_address=192.168.0.101/24
 
 * En fonction de l'adresse réseaux récupérée au boot, se connecter en SSH avec la clé privé du maître afin d'automatiser la connection SSH depuis celui-ci (pas de mot de passe)

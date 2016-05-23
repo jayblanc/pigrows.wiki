@@ -28,7 +28,7 @@ Cette procédure permet de créer une nouvelle installation à partir d'une cart
     * Etendre le file system à toute la capacité de la carte
     * Activer la caméra
     * Dans les options avancées, activer SSH
-    * Dans les options avancées, définir le hostname à master
+    * Dans les options avancées, définir le hostname à 'slave'
 
 * Redémarrer le Pi: 
 

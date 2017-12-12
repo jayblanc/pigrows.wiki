@@ -8,6 +8,7 @@
   - Pigrows Source & Apache maven  /  Pigrows war
   
 ### Installation Java 8 sur ubuntu
+[source : https://tecadmin.net/install-oracle-java-8-ubuntu-via-ppa/#]
 
     sudo add-apt-repository ppa:webupd8team/java
     sudo apt-get update
@@ -17,9 +18,8 @@ Pour vérifier l'installation :
 
     java -version
 
-source : https://tecadmin.net/install-oracle-java-8-ubuntu-via-ppa/#
-
 ### Installation de tomcat
+[source : https://poweruphosting.com/blog/install-tomcat-8-ubuntu/]
 
     sudo useradd pigrows
     sudo groupadd tomcat
@@ -75,5 +75,6 @@ Démarrer tomcat
     sudo initctl start tomcat
 
 Vérifier que tomcat fonctionne sur l'url http://localhost:8080
+
 
 

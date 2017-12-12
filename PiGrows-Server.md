@@ -1,5 +1,3 @@
-# Application PiGrows Server
-
 ## Installation
 
 ### Prérequis 
@@ -7,6 +5,7 @@
   - Ubuntu 16.04 LTS
   - Java 8
   - Tomcat 8.0.xx
+  - Pigrows Source & Apache maven  /  Pigrows war
   
 ### Installation Java 8 sur ubuntu
 
@@ -74,4 +73,7 @@ Recharger la configuration
 Démarrer tomcat 
 
     sudo initctl start tomcat
+
+Vérifier que tomcat fonctionne sur l'url http://localhost:8080
+
 

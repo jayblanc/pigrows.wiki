@@ -53,6 +53,7 @@ Si votre JAVAHOME est différent, modifier le contenu en fonction
     setuid tomcat
     setgid tomcat
 
+    env PIGROWS_HOME=/home/pigrows/data
     env JAVA_HOME=/usr/lib/jvm/java-8-oracle/jre
     env CATALINA_HOME=/opt/apache-tomcat-8.0.47
     env JAVA_OPTS="-Djava.awt.headless=true -Djava.security.egd=file:/dev/./urandom"

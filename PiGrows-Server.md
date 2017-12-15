@@ -77,5 +77,28 @@ Démarrer tomcat
 
 Vérifier que tomcat fonctionne sur l'url http://localhost:8080
 
+### Configuration de SSL (certificat autosigné)
+[source : http://www.mkyong.com/tomcat/how-to-configure-tomcat-to-support-ssl-or-https/]
 
+    cd /opt/apache-tomcat-8.0.47/bin
+    sudo keytool -genkey -alias pigrows -keyalg RSA -keystore /opt/apache-tomcat-8.0.47/bin/keystore
+    
+Mémoriser le mot de passe puis éditer le fichier de configuration de tomcat
+
+    sudo nano /opt/apache-tomcat-8.0.47/conf/server.xml
+
+Localiser la partie concernant la configuration du connecteur avec le port 8443
+
+    //...
+    <!-- Define a SSL HTTP/1.1 Connector on port 8443
+        This connector uses the JSSE configuration, when using APR, the
+        connector should be using the OpenSSL style configuration
+        described in the APR documentation -->
+
+    <Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true"
+              maxThreads="150" scheme="https" secure="true"
+              clientAuth="false" sslProtocol="TLS"
+	       keystoreFile="/opt/apache-tomcat-8.0.47/bin/keystore"
+	       keystorePass="changeme" />
+    //...
 

@@ -5,7 +5,9 @@
   - Ubuntu 16.04 LTS
   - Java 8
   - Tomcat 8.0.xx
-  - Pigrows Source & Apache maven  /  Pigrows war
+  - Git  
+  - Pigrows Source 
+  - Apache maven 
   
 ### Installation Java 8 sur ubuntu
 [source : https://tecadmin.net/install-oracle-java-8-ubuntu-via-ppa/#]
@@ -17,6 +19,15 @@
 Pour vérifier l'installation : 
 
     java -version
+
+### Installation de maven
+    
+    cd /opt
+    sudo wget http://apache.mindstudios.com/maven/maven-3/3.5.2/binaries/apache-maven-3.5.2-bin.tar.gz
+    sudo tar -xvzf apache-maven-3.5.2-bin.tar.gz && rm -rf apache-maven-3.5.2-bin.tar.gz
+    sudo ln -s /opt/apache-maven-3.5.2 maven
+    sudo chown -R pigrows:users ./apache-maven-3.5.2
+    .... TODO set the env ...
 
 ### Installation de tomcat
 [source : https://poweruphosting.com/blog/install-tomcat-8-ubuntu/]
@@ -104,6 +115,4 @@ Localiser la partie concernant la configuration du connecteur avec le port 8443 
 Redémarrer tomcat et tester l'accès à l'url http://localhost:8443
 
 Afin de ne pas utiliser de server reverse proxy, il est possible de faire tourner tomcat directement sur les ports 80 et 443. 
-
-### Récupération et compilation des sources de l'application server
 

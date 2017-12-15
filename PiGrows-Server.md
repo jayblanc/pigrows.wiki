@@ -21,7 +21,6 @@ Pour vérifier l'installation :
 ### Installation de tomcat
 [source : https://poweruphosting.com/blog/install-tomcat-8-ubuntu/]
 
-    sudo useradd pigrows
     sudo groupadd tomcat
     sudo useradd -s /bin/false -g tomcat -d /opt/apache-tomcat-8.0.47 tomcat
     cd /opt
@@ -87,7 +86,7 @@ Mémoriser le mot de passe puis éditer le fichier de configuration de tomcat
 
     sudo nano /opt/apache-tomcat-8.0.47/conf/server.xml
 
-Localiser la partie concernant la configuration du connecteur avec le port 8443
+Localiser la partie concernant la configuration du connecteur avec le port 8443 et ajouter les informations liées au keystore
 
     //...
     <!-- Define a SSL HTTP/1.1 Connector on port 8443
@@ -101,4 +100,10 @@ Localiser la partie concernant la configuration du connecteur avec le port 8443
 	       keystoreFile="/opt/apache-tomcat-8.0.47/bin/keystore"
 	       keystorePass="changeme" />
     //...
+
+Redémarrer tomcat et tester l'accès à l'url http://localhost:8443
+
+Afin de ne pas utiliser de server reverse proxy, il est possible de faire tourner tomcat directement sur les ports 80 et 443. 
+
+### Récupération et compilation des sources de l'application server
 

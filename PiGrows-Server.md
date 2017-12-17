@@ -20,6 +20,11 @@ Pour vérifier l'installation :
 
     java -version
 
+### Creation d'un user pigrows
+
+    sudo useradd pigrows
+    sudo passwd pigrows
+
 ### Installation de maven
     
     cd /opt
@@ -27,7 +32,28 @@ Pour vérifier l'installation :
     sudo tar -xvzf apache-maven-3.5.2-bin.tar.gz && rm -rf apache-maven-3.5.2-bin.tar.gz
     sudo ln -s /opt/apache-maven-3.5.2 maven
     sudo chown -R pigrows:users ./apache-maven-3.5.2
-    .... TODO set the env ...
+    sudo nano /etc/environment
+
+Modifier le fichier pour inclure maven dans le path 
+    
+    PATH="/opt/maven/bin:/usr/local/sbin:  <...> " 
+
+Après cette modification il faut se délogger et se relogger pour que les modifications prennent effets ou bien 
+
+    source /etc/environment #à refaire dans chaque nouveau shell
+
+Pour tester l'installation de maven et java faire
+
+    mvn --version
+
+Normalement si tout vas bien (à quelques numéros près)
+
+    Apache Maven 3.5.0 (ff8f5e7444045639af65f6095c62210b5713f426; 2017-04-03T21:39:06+02:00)
+    Maven home: /opt/maven
+    Java version: 1.8.0_151, vendor: Oracle Corporation
+    Java home: /usr/lib/jvm/java-8-oracle/jre
+    Default locale: fr_FR, platform encoding: UTF-8
+    OS name: "linux", version: "4.10.0-42-generic", arch: "amd64", family: "unix"
 
 ### Installation de tomcat
 [source : https://poweruphosting.com/blog/install-tomcat-8-ubuntu/]

@@ -142,3 +142,10 @@ Redémarrer tomcat et tester l'accès à l'url http://localhost:8443
 
 Afin de ne pas utiliser de server reverse proxy, il est possible de faire tourner tomcat directement sur les ports 80 et 443. 
 
+### Récupération du code source de Pigrows Server et compilation
+
+Log as pigrows user
+
+   sudo apt-get install git-core
+   cd ~
+   git clone 

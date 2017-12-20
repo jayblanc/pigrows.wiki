@@ -63,6 +63,7 @@ Normalement si tout vas bien (à quelques numéros près)
     cd /opt
     sudo wget http://wwwftp.ciril.fr/pub/apache/tomcat/tomcat-8/v8.0.47/bin/apache-tomcat-8.0.47.tar.gz
     sudo tar -xvzf apache-tomcat-8.0.47.tar.gz && rm -rf apache-tomcat-8.0.47.tar.gz
+    sudo ln -s /opt/apache-tomcat-8.0.47.tar.gz tomcat
     cd apache-tomcat-8.0.47
     sudo chgrp -R tomcat conf/
     sudo chmod g+rwx conf/
@@ -146,6 +147,19 @@ Afin de ne pas utiliser de server reverse proxy, il est possible de faire tourne
 
 Log as pigrows user
 
-   sudo apt-get install git-core
-   cd ~
-   git clone 
+    sudo apt-get install git-core
+    cd ~
+    git clone git@github.com:jayblanc/pigrows.git
+    cd pigrows
+    mvn package
+    cp ./target/pigrows-1.0.war /opt/tomcat/webapps/
+
+L'application va être déployée par tomcat. Il est possible de suivre les logs dans une autre fenêtre de shell avec la commande : 
+
+    tail -f /opt/tomcat/logs/catalina.out
+
+Tester l'application (pour le localhost)
+
+    http://localhost:8080/pigrows
+    https://localhost:8443/pigrows
+

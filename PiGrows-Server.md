@@ -56,7 +56,7 @@ Normalement si tout vas bien (à quelques numéros près)
     OS name: "linux", version: "4.10.0-42-generic", arch: "amd64", family: "unix"
 
 ### Installation de tomcat
-[source : https://poweruphosting.com/blog/install-tomcat-8-ubuntu/]
+[source : https://www.techrepublic.com/article/how-to-install-apache-tomcat-on-ubuntu-server-16-04/]
 
     sudo groupadd tomcat
     sudo useradd -s /bin/false -g tomcat -d /opt/apache-tomcat-8.0.47 tomcat
@@ -78,39 +78,47 @@ Normalement "/usr/lib/jvm/java-8-oracle/jre" est le JAVAHOME
 
 Editer un fichier de configuration tomcat
 
-    sudo nano /etc/init/tomcat.conf
+    sudo nano /etc/systemd/system/tomcat.service
 
 Si votre JAVAHOME est différent, modifier le contenu en fonction
 
-    start on runlevel [2345]
-    stop on runlevel [!2345]
+    [Unit]
+    Description=Apache Tomcat Web Application Container
+    After=network.target
 
-    respawn
-    respawn limit 10 5
-    setuid tomcat
-    setgid tomcat
+    [Service]
+    Type=forking
 
-    env PIGROWS_HOME=/home/pigrows/data
-    env JAVA_HOME=/usr/lib/jvm/java-8-oracle/jre
-    env CATALINA_HOME=/opt/apache-tomcat-8.0.47
-    env JAVA_OPTS="-Djava.awt.headless=true -Djava.security.egd=file:/dev/./urandom"
-    env CATALINA_OPTS="-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
+    Environment=JAVA_HOME=/usr/lib/jvm/java-8-oracle/jre
+    Environment=CATALINA_PID=/opt/apache-tomcat-8.0.47/temp/tomcat.pid
+    Environment=CATALINA_HOME=/opt/apache-tomcat-8.0.47
+    Environment=CATALINA_BASE=/opt/apache-tomcat-8.0.47
+    Environment='CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC'
+    Environment='JAVA_OPTS=-Djava.awt.headless=true -Djava.security.egd=file:/dev/./urandom'
 
-    exec $CATALINA_HOME/bin/catalina.sh run
+    ExecStart=/opt/apache-tomcat-8.0.47/bin/startup.sh
+    ExecStop=/opt/apache-tomcat-8.0.47/bin/shutdown.sh
 
-    post-stop script
+    User=tomcat
+    Group=tomcat
+    UMask=0007
+    RestartSec=10
+    Restart=always
 
-    rm -rf $CATALINA_HOME/temp/*
-
-    end script
+    [Install]
+    WantedBy=multi-user.target
 
 Recharger la configuration 
 
-    sudo initctl reload-configuration
+    sudo systemctl daemon-reload
 
 Démarrer tomcat 
 
-    sudo initctl start tomcat
+    ​sudo systemctl start tomcat
+
+Vérifier le status de tomcat 
+
+    sudo systemctl status tomcat
 
 Vérifier que tomcat fonctionne sur l'url http://localhost:8080
 

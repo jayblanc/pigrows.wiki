@@ -64,7 +64,7 @@ Normalement si tout vas bien (à quelques numéros près)
     sudo wget http://wwwftp.ciril.fr/pub/apache/tomcat/tomcat-8/v8.0.47/bin/apache-tomcat-8.0.47.tar.gz
     sudo tar -xvzf apache-tomcat-8.0.47.tar.gz && rm -rf apache-tomcat-8.0.47.tar.gz
     sudo ln -s /opt/apache-tomcat-8.0.47.tar.gz tomcat
-    cd apache-tomcat-8.0.47
+    cd tomcat
     sudo chgrp -R tomcat conf/
     sudo chmod g+rwx conf/
     sudo chmod g+r conf/*
@@ -90,14 +90,14 @@ Si votre JAVAHOME est différent, modifier le contenu en fonction
     Type=forking
 
     Environment=JAVA_HOME=/usr/lib/jvm/java-8-oracle/jre
-    Environment=CATALINA_PID=/opt/apache-tomcat-8.0.47/temp/tomcat.pid
-    Environment=CATALINA_HOME=/opt/apache-tomcat-8.0.47
-    Environment=CATALINA_BASE=/opt/apache-tomcat-8.0.47
+    Environment=CATALINA_PID=/opt/tomcat/temp/tomcat.pid
+    Environment=CATALINA_HOME=/opt/tomcat
+    Environment=CATALINA_BASE=/opt/tomcat
     Environment='CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC'
     Environment='JAVA_OPTS=-Djava.awt.headless=true -Djava.security.egd=file:/dev/./urandom'
 
-    ExecStart=/opt/apache-tomcat-8.0.47/bin/startup.sh
-    ExecStop=/opt/apache-tomcat-8.0.47/bin/shutdown.sh
+    ExecStart=/opt/tomcat/bin/startup.sh
+    ExecStop=/opt/tomcat/bin/shutdown.sh
 
     User=tomcat
     Group=tomcat
@@ -125,12 +125,12 @@ Vérifier que tomcat fonctionne sur l'url http://localhost:8080
 ### Configuration de SSL (certificat autosigné)
 [source : http://www.mkyong.com/tomcat/how-to-configure-tomcat-to-support-ssl-or-https/]
 
-    cd /opt/apache-tomcat-8.0.47/bin
-    sudo keytool -genkey -alias pigrows -keyalg RSA -keystore /opt/apache-tomcat-8.0.47/bin/keystore
+    cd /opt/tomcat/bin
+    sudo keytool -genkey -alias pigrows -keyalg RSA -keystore /opt/tomcat/bin/keystore
     
 Mémoriser le mot de passe puis éditer le fichier de configuration de tomcat
 
-    sudo nano /opt/apache-tomcat-8.0.47/conf/server.xml
+    sudo nano /opt/tomcat/conf/server.xml
 
 Localiser la partie concernant la configuration du connecteur avec le port 8443 et ajouter les informations liées au keystore
 
@@ -143,7 +143,7 @@ Localiser la partie concernant la configuration du connecteur avec le port 8443 
     <Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true"
               maxThreads="150" scheme="https" secure="true"
               clientAuth="false" sslProtocol="TLS"
-	       keystoreFile="/opt/apache-tomcat-8.0.47/bin/keystore"
+	       keystoreFile="/opt/tomcat/bin/keystore"
 	       keystorePass="changeme" />
     //...
 

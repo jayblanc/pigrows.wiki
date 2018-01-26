@@ -66,6 +66,7 @@ Normalement si tout vas bien (à quelques numéros près)
     sudo ln -s /opt/apache-tomcat-8.0.47.tar.gz tomcat
     cd tomcat
     sudo chgrp -R tomcat *
+    sudo chown -R pigrows *
     sudo chmod g+rwx conf/
     sudo chmod g+r conf/*
     sudo chmod -R g+rwx work/ logs/ temp/
@@ -127,6 +128,7 @@ Vérifier que tomcat fonctionne sur l'url http://localhost:8080
 
     cd /opt/tomcat/bin
     sudo keytool -genkey -alias pigrows -keyalg RSA -keystore /opt/tomcat/bin/keystore
+    sudo chown pigrows:tomcat keystore
     
 Mémoriser le mot de passe puis éditer le fichier de configuration de tomcat
 

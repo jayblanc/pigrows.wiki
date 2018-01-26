@@ -149,7 +149,7 @@ Localiser la partie concernant la configuration du connecteur avec le port 8443 
               maxThreads="150" scheme="https" secure="true"
               clientAuth="false" sslProtocol="TLS"
 	       keystoreFile="/opt/tomcat/bin/keystore" keyAlias="pigrows" 
-	       keystorePass="changeme" />
+	       keystorePass="changeme" keyPass="changeme"/>
     //...
 
 Redémarrer tomcat et tester l'accès à l'url http://localhost:8443

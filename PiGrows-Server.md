@@ -72,6 +72,7 @@ Normalement si tout vas bien (à quelques numéros près)
     sudo chmod -R g+rwx work/ logs/ temp/
     sudo mkdir pigrows
     sudo chown pigrows:tomcat pigrows
+    sudo chmod g+rwx pigrows
 
 Vérifier l'emplacement du jdk installé précédemment
 

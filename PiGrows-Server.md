@@ -70,6 +70,8 @@ Normalement si tout vas bien (à quelques numéros près)
     sudo chmod g+rwx conf/
     sudo chmod g+r conf/*
     sudo chmod -R g+rwx work/ logs/ temp/
+    sudo mkdir pigrows
+    sudo chown pigrows:tomcat pigrows
 
 Vérifier l'emplacement du jdk installé précédemment
 
@@ -145,7 +147,7 @@ Localiser la partie concernant la configuration du connecteur avec le port 8443 
     <Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true"
               maxThreads="150" scheme="https" secure="true"
               clientAuth="false" sslProtocol="TLS"
-	       keystoreFile="/opt/tomcat/bin/keystore"
+	       keystoreFile="/opt/tomcat/bin/keystore" keyAlias="pigrows" 
 	       keystorePass="changeme" />
     //...
 

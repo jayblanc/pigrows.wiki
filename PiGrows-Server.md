@@ -65,7 +65,7 @@ Normalement si tout vas bien (à quelques numéros près)
     sudo tar -xvzf apache-tomcat-8.0.47.tar.gz && rm -rf apache-tomcat-8.0.47.tar.gz
     sudo ln -s /opt/apache-tomcat-8.0.47.tar.gz tomcat
     cd tomcat
-    sudo chgrp -R tomcat conf/
+    sudo chgrp -R tomcat *
     sudo chmod g+rwx conf/
     sudo chmod g+r conf/*
     sudo chmod -R g+rwx work/ logs/ temp/
